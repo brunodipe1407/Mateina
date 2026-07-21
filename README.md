@@ -1,0 +1,36 @@
+# Mateína
+
+> **Nome provisório.** Alternativas em avaliação: Alvorada, Minuano — decisão pendente do product owner (seção 16 da especificação).
+
+Assistente pessoal de rotina e execução para adultos com TDAH, já em tratamento, que ainda lutam para **iniciar** e **manter** rotinas. Android nativo (Kotlin + Jetpack Compose), distribuído como APK pessoal (sideload), fora da Play Store.
+
+**Não** é tratamento, terapia digital nem dispositivo médico — é um assistente de rotina para reduzir o atrito no início de tarefas, organizar hábitos e apoiar pessoas que enfrentam dificuldades de atenção e função executiva.
+
+## Princípios centrais
+
+1. **Uma ação por vez** — a interface de execução nunca exibe a lista completa.
+2. **Metas mínimas** — 3 minutos contam; a meta não infla com bom desempenho.
+3. **Retomada sem culpa** — falhar não existe como conceito; existe retomar.
+4. **Preparação antecipada do ambiente** — a noite anterior fabrica a manhã seguinte.
+
+## Como funciona
+
+Um único motor de rotinas (sequência de micropassos, um por tela, log de eventos automático) acessado por três portas:
+
+- **Preparar o amanhã** — rotina noturna disparada por notificação (padrão 21h);
+- **Começar a manhã** — alarme em tela cheia que só cala ao encostar o celular na **tag NFC** colada no espelho do banheiro, abrindo a rotina na mesma hora;
+- **Resgatar o dia** — recomeço sem culpa, a um toque, em qualquer momento.
+
+Todo o histórico é um **log imutável de eventos** (event sourcing); indicadores e análises são derivados por consulta, nunca gravados.
+
+## Privacidade
+
+Local-first radical: a v1 **não declara a permissão `INTERNET`** — sem conta, sem nuvem, sem SDK de terceiros, sem analytics. Dados sensíveis (ex.: medicação) têm salvaguardas reforçadas e ficam fora do export por padrão.
+
+## Documentação
+
+- **[Arquitetura e Especificação v1.0](docs/arquitetura-e-especificacao.md)** — visão e recorte, jornada do usuário, motor de rotinas, mecânica de alarme/NFC, modelo de dados, dicionário de indicadores, mapa de telas, stack Android, riscos, roadmap e decisões registradas (ADRs).
+
+## Estado
+
+Especificação consolidada — pronta para o **Sprint 0** (projeto, tema, navegação, Room + event_log, EventLogger e testes unitários do dicionário de indicadores). O plano de construção completo está na seção 15 da especificação.
