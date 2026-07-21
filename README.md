@@ -35,8 +35,9 @@ Local-first radical: a v1 **não declara a permissão `INTERNET`** — sem conta
 
 - **Especificação v1.0** consolidada (link acima).
 - **Sprint 0 entregue:** projeto Android (Kotlin + Jetpack Compose + Material 3 + Hilt), navegação com as três abas, Room com `event_log` append-only, `EventLogger` como escritor único e o **dicionário de indicadores** (seção 8.5) coberto por testes unitários.
-- **Sprint 1 entregue:** motor de execução um-passo-por-tela (T4), passo com timer e meta mínima (T5), checklist de saída (T6), celebração (T7), editor de rotinas (T10), rotinas seed da seção 3 e modos manuais noite/manhã na tela Hoje — todos os caminhos gravando eventos no `event_log`. Motor puro (`MaquinaDeExecucao`) coberto por testes; suíte completa: 28 testes.
-- Próximo passo: **Sprint 2** — alarme + NFC + AlarmActivity + checklist de confiança (T1/T3), com teste cedo em aparelho físico.
+- **Sprint 1 entregue:** motor de execução um-passo-por-tela (T4), passo com timer e meta mínima (T5), checklist de saída (T6), celebração (T7), editor de rotinas (T10), rotinas seed da seção 3 e modos manuais noite/manhã na tela Hoje — todos os caminhos gravando eventos no `event_log`.
+- **Sprint 2 entregue (pendente de teste físico):** despertador com `setAlarmClock` + re-registro no boot, AlarmActivity em tela cheia sobre o bloqueio (T3) com som `USAGE_ALARM`, leitura NFC que cala o alarme e abre a rotina, rota de fuga de 15 s, gravação da tag, configuração de horários por dia + janela de início, e o checklist de confiança (T1) com "Testar alarme agora". Suíte completa: 33 testes. **Validação em aparelho físico:** [docs/roteiro-teste-fisico-sprint2.md](docs/roteiro-teste-fisico-sprint2.md).
+- Próximo passo: **Sprint 3** — notificações (21h, canais), Resgatar o dia (T8) e a tela Hoje real (T2).
 
 ## Desenvolvimento
 

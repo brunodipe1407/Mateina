@@ -64,4 +64,58 @@
     <string name="tipo_passo_timer">Com timer</string>
     <string name="tipo_passo_checklist">Checklist de saída</string>
     <string name="tipo_passo_contexto">Contexto (v2)</string>
+
+    <!-- Alarme (T3) -->
+    <string name="alarme_notificacao_titulo">Bom dia</string>
+    <string name="alarme_notificacao_texto">Encoste o celular na tag do espelho.</string>
+    <string name="alarme_rotulo_teste">Alarme de teste</string>
+    <string name="alarme_instrucao_tag">Encoste o celular na tag do espelho.</string>
+    <string name="alarme_rota_de_fuga">Segure aqui por 15 segundos para silenciar</string>
+
+    <!-- Configuração do alarme -->
+    <string name="alarme_config_titulo">Alarme e janela</string>
+    <string name="alarme_config_subtitulo">Horários independentes por dia. O despertador só toca nos dias ligados.</string>
+    <string name="alarme_config_sem_horario">—</string>
+    <string name="alarme_config_janela">Janela de início da manhã</string>
+    <string name="alarme_config_janela_desc">Faixa em que você considera a manhã começada no horário. Usada nas análises e na oferta de resgate.</string>
+    <string name="alarme_config_janela_inicio">Início</string>
+    <string name="alarme_config_janela_fim">Fim</string>
+    <string name="alarme_config_ate">até</string>
+    <string name="alarme_config_salvo">Salvo. Próximo alarme reagendado.</string>
+
+    <!-- Checklist de confiança (T1) -->
+    <string name="confianca_titulo">Checklist de confiança</string>
+    <string name="confianca_subtitulo">Para o despertador ser confiável, o Android precisa de algumas permissões. Cada item leva direto à tela certa.</string>
+    <string name="confianca_notificacoes">Notificações</string>
+    <string name="confianca_notificacoes_desc">Sem isso, o alarme não aparece (Android 13+).</string>
+    <string name="confianca_alarme_exato">Alarme exato</string>
+    <string name="confianca_alarme_exato_desc">Garante o disparo no horário, sem atraso do sistema.</string>
+    <string name="confianca_tela_cheia">Alarme em tela cheia</string>
+    <string name="confianca_tela_cheia_desc">Permite a tela de despertar sobre o bloqueio (Android 14+).</string>
+    <string name="confianca_bateria">Ignorar otimização de bateria</string>
+    <string name="confianca_bateria_desc">Evita que o sistema mate o app durante a noite. Em Xiaomi/Samsung, veja também as orientações do fabricante em dontkillmyapp.com.</string>
+    <string name="confianca_tag">Tag NFC do espelho</string>
+    <string name="confianca_tag_desc">Grave a tag que cala o alarme e abre a rotina.</string>
+    <string name="confianca_tag_sem_nfc">Este aparelho não tem NFC. A rota de fuga silencia o alarme; leitura por QR chega na v1.1.</string>
+    <string name="confianca_gravar_tag">Gravar</string>
+    <string name="confianca_permitir">Permitir</string>
+    <string name="confianca_ok">Concedido</string>
+    <string name="confianca_teste_titulo">Testar alarme agora</string>
+    <string name="confianca_teste_desc">Dispara o fluxo completo em 10 segundos, incluindo a leitura da tag. Bloqueie a tela depois de tocar.</string>
+    <string name="confianca_testar_agora">Testar alarme agora</string>
+    <string name="confianca_teste_agendado">Agendado: o alarme toca em ~10 segundos.</string>
+    <string name="confianca_despertador_antigo">Recomendação: na primeira semana, mantenha o despertador antigo em paralelo, como redundância, até o app ganhar a sua confiança.</string>
+    <string name="confianca_concluir">Concluir checklist</string>
+
+    <!-- Gravar tag NFC -->
+    <string name="gravar_tag_titulo">Gravar tag NFC</string>
+    <string name="gravar_tag_aguardando">Aproxime a tag NTAG213 da parte de trás do celular e segure até a confirmação.</string>
+    <string name="gravar_tag_sucesso">Tag gravada. Cole no espelho do banheiro: ela cala o alarme e abre a rotina da manhã.</string>
+    <string name="gravar_tag_erro">Não deu certo. Aproxime de novo, sem mover a tag durante a gravação.</string>
+    <string name="gravar_tag_sem_nfc">Este aparelho não tem NFC.</string>
+
+    <!-- Ajustes -->
+    <string name="ajustes_alarme_descricao">Dias, horários e janela de início</string>
+    <string name="ajustes_tag_descricao">Gravar a tag do espelho</string>
+    <string name="ajustes_confianca_descricao">Permissões do despertador e teste do alarme</string>
 </resources>

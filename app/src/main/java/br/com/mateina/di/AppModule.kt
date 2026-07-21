@@ -13,6 +13,9 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import dagger.hilt.components.SingletonComponent
 import java.time.Clock
 import javax.inject.Singleton
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 
 @Module
 @InstallIn(SingletonComponent::class)
@@ -35,4 +38,12 @@ object AppModule {
     @Provides
     @Singleton
     fun relogio(): Clock = Clock.systemDefaultZone()
+
+    /**
+     * Escopo que sobrevive a Activities: usado para gravar eventos disparados
+     * por telas que fecham em seguida (ex.: AlarmActivity) sem perder o INSERT.
+     */
+    @Provides
+    @Singleton
+    fun escopoDoApp(): CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 }

@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import br.com.mateina.data.EventLogger
 import br.com.mateina.data.db.dao.RoutineTemplateDao
 import br.com.mateina.data.db.dao.StepTemplateDao
+import br.com.mateina.data.model.OrigemInicio
 import br.com.mateina.data.model.TipoEvento
 import br.com.mateina.data.model.TipoPasso
 import br.com.mateina.data.model.TipoRotina
@@ -71,6 +72,10 @@ class ExecucaoViewModel @Inject constructor(
     private val tipoRotina: TipoRotina =
         TipoRotina.valueOf(estadoSalvo.get<String>("tipo") ?: TipoRotina.MANHA.name)
 
+    private val origem: OrigemInicio = runCatching {
+        OrigemInicio.valueOf(estadoSalvo.get<String>("origem").orEmpty())
+    }.getOrDefault(OrigemInicio.MANUAL)
+
     private val _estado = MutableStateFlow<TelaExecucao>(TelaExecucao.Carregando)
     val estado: StateFlow<TelaExecucao> = _estado.asStateFlow()
 
@@ -99,6 +104,7 @@ class ExecucaoViewModel @Inject constructor(
         val novaMaquina = MaquinaDeExecucao(
             tipoRotina = tipoRotina,
             passos = passos,
+            origem = origem,
             aoRegistrar = ::enfileirarEvento,
         )
         maquina = novaMaquina

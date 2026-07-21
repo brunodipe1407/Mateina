@@ -77,4 +77,6 @@ object ChavePayload {
     const val ESCOLHA = "escolha"
     const val MARCACAO = "marcacao"
     const val DURACAO_SEG = "duracaoSeg"
+    const val HORARIO = "horario"
+    const val TESTE = "teste"
 }
