@@ -33,4 +33,11 @@ Local-first radical: a v1 **não declara a permissão `INTERNET`** — sem conta
 
 ## Estado
 
-Especificação consolidada — pronta para o **Sprint 0** (projeto, tema, navegação, Room + event_log, EventLogger e testes unitários do dicionário de indicadores). O plano de construção completo está na seção 15 da especificação.
+- **Especificação v1.0** consolidada (link acima).
+- **Sprint 0 entregue:** projeto Android (Kotlin + Jetpack Compose + Material 3 + Hilt), navegação com as três abas, Room com `event_log` append-only, `EventLogger` como escritor único e o **dicionário de indicadores** (seção 8.5) coberto por 20 testes unitários.
+- Próximo passo: **Sprint 1** — motor de execução (T4/T5/T7), editor de rotinas (T10) e rotinas seed.
+
+## Desenvolvimento
+
+- Abrir no **Android Studio** (JDK 17+). Build e depuração sempre em aparelho físico via USB (seção 15 da especificação).
+- Testes do dicionário de indicadores: `./gradlew :app:testDebugUnitTest` — são JVM puros, sem Android nem emulador.

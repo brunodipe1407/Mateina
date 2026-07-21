@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- ADR-09: a permissão INTERNET não é declarada de propósito.
+         Local-first radical — a ausência é auditável neste manifest. -->
+
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- O app É um despertador (ADR-02): USE_EXACT_ALARM no Android 13+,
+         SCHEDULE_EXACT_ALARM como fallback no 12/12L (seção 5.4). -->
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM" />
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM"
+        android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- NFC é o gatilho preferido, mas não obrigatório: há rota de fuga e QR (v1.1). -->
+    <uses-feature
+        android:name="android.hardware.nfc"
+        android:required="false" />
+
+    <!-- allowBackup desligado: o event_log contém dados sensíveis (seção 12.1);
+         backup é exportação manual e consciente. -->
+    <application
+        android:name=".MateinaApplication"
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Mateina">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>
