@@ -19,6 +19,12 @@ interface RoutineTemplateDao {
     @Query("SELECT * FROM routine_template WHERE tipo = :tipo AND ativo = 1")
     suspend fun ativasPorTipo(tipo: TipoRotina): List<RoutineTemplateEntity>
 
+    @Query("SELECT * FROM routine_template WHERE id = :id")
+    suspend fun porId(id: Long): RoutineTemplateEntity?
+
+    @Query("SELECT COUNT(*) FROM routine_template")
+    suspend fun contagem(): Long
+
     @Query("SELECT * FROM routine_template")
     fun observarTodas(): Flow<List<RoutineTemplateEntity>>
 }

@@ -6,8 +6,62 @@
     <string name="aba_ajustes">Ajustes</string>
 
     <!-- Linguagem sempre neutra e descritiva (seção 7): nada de cobrança ou julgamento. -->
-    <string name="hoje_placeholder">Sua próxima ação aparecerá aqui.</string>
-    <string name="hoje_placeholder_detalhe">O motor de rotinas chega no Sprint 1.</string>
+    <string name="hoje_uma_acao">Uma ação por vez. O resto pode esperar.</string>
+    <string name="hoje_comecar_manha">Começar a manhã</string>
+    <string name="hoje_preparar_amanha">Preparar o amanhã</string>
     <string name="historico_sem_dados">Ainda não há registros suficientes para identificar um padrão confiável.</string>
     <string name="ajustes_placeholder">Alarme, notificações e tag NFC serão configurados aqui nos próximos sprints.</string>
+    <string name="ajustes_editor_descricao">Passos, ordem, durações e versões mínimas</string>
+
+    <!-- Execução (T4/T5/T6/T7) -->
+    <string name="execucao_sem_rotina">Nenhuma rotina ativa deste tipo foi encontrada.</string>
+    <string name="execucao_indicador">%1$d de %2$d</string>
+    <string name="execucao_proximo">Depois: %1$s</string>
+    <string name="execucao_dica_minima">Versão mínima: %1$s</string>
+    <string name="timer_meta_concluida">Você concluiu a meta de hoje. Encerrar ou continuar por mais 3 minutos?</string>
+    <string name="celebracao_manha">Manhã no trilho. O dia começou.</string>
+    <string name="celebracao_noite">Pronto: o amanhã já ficou mais leve.</string>
+    <string name="celebracao_horario">Concluída às %1$s</string>
+
+    <!-- Ações -->
+    <string name="acao_concluir">Concluir</string>
+    <string name="acao_iniciar">Iniciar</string>
+    <string name="acao_encerrar">Encerrar</string>
+    <string name="acao_mais_tres_minutos">Continuar por mais 3 minutos</string>
+    <string name="acao_parar_por_agora">Parar por agora</string>
+    <string name="acao_versao_minima">Versão mínima</string>
+    <string name="acao_adiar">Adiar</string>
+    <string name="acao_pular">Pular</string>
+    <string name="acao_sair">Sair</string>
+    <string name="acao_voltar">Voltar</string>
+    <string name="acao_fechar">Fechar</string>
+    <string name="acao_salvar">Salvar</string>
+    <string name="acao_cancelar">Cancelar</string>
+    <string name="acao_remover">Remover</string>
+    <string name="acao_editar">Editar</string>
+
+    <!-- Editor de rotinas (T10) -->
+    <string name="editor_titulo">Editor de rotinas</string>
+    <string name="editor_subtitulo">Toque numa rotina para ajustar os passos. Mudanças raras e pequenas.</string>
+    <string name="editor_rotina_da_manha">Rotina da manhã</string>
+    <string name="editor_rotina_da_noite">Rotina da noite</string>
+    <string name="editor_legenda_passo">~%1$d min · %2$s</string>
+    <string name="editor_mover_para_cima">Mover para cima</string>
+    <string name="editor_mover_para_baixo">Mover para baixo</string>
+    <string name="editor_novo_passo">Novo passo</string>
+    <string name="editor_editar_passo">Editar passo</string>
+    <string name="editor_adicionar_passo">Adicionar passo</string>
+    <string name="editor_campo_titulo">Título</string>
+    <string name="editor_dica_verbo">Comece com um verbo físico. Ex.: Abrir a cortina</string>
+    <string name="editor_campo_duracao">Duração estimada (minutos)</string>
+    <string name="editor_campo_meta">Meta mínima (minutos)</string>
+    <string name="editor_dica_meta">A meta não cresce sozinha; só muda com o seu aval.</string>
+    <string name="editor_campo_minima">Versão mínima (opcional)</string>
+    <string name="editor_remover_titulo">Remover este passo?</string>
+
+    <!-- Tipos de passo -->
+    <string name="tipo_passo_simples">Simples</string>
+    <string name="tipo_passo_timer">Com timer</string>
+    <string name="tipo_passo_checklist">Checklist de saída</string>
+    <string name="tipo_passo_contexto">Contexto (v2)</string>
 </resources>

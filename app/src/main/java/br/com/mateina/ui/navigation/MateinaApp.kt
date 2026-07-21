@@ -18,18 +18,24 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.navigation.NavGraph.Companion.findStartDestination
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import br.com.mateina.R
+import br.com.mateina.data.model.TipoRotina
 import br.com.mateina.ui.ajustes.AjustesScreen
+import br.com.mateina.ui.editor.EditorPassosScreen
+import br.com.mateina.ui.editor.EditorRotinasScreen
+import br.com.mateina.ui.execucao.ExecucaoScreen
 import br.com.mateina.ui.historico.HistoricoScreen
 import br.com.mateina.ui.hoje.HojeScreen
 
 /**
  * Navegação principal: bottom bar com 3 abas (seção 9 da especificação).
- * Execução de rotina e alarme serão telas imersivas fora desta estrutura.
+ * A execução de rotina é imersiva: sem barra de navegação, uma decisão por tela.
  */
 enum class AbaPrincipal(
     val rota: String,
@@ -41,26 +47,57 @@ enum class AbaPrincipal(
     AJUSTES("ajustes", R.string.aba_ajustes, Icons.Outlined.Settings),
 }
 
+private const val ROTA_EXECUCAO = "execucao/{tipo}"
+private const val ROTA_EDITOR = "editor"
+private const val ROTA_EDITOR_PASSOS = "editor/{rotinaId}"
+
+private fun rotaDeExecucao(tipo: TipoRotina) = "execucao/${tipo.name}"
+
 @Composable
 fun MateinaApp() {
     val navController = rememberNavController()
-    Scaffold(bottomBar = { BarraDeAbas(navController) }) { recuo ->
+    val entradaAtual by navController.currentBackStackEntryAsState()
+    val rotaAtual = entradaAtual?.destination?.route
+    val telaImersiva = rotaAtual == ROTA_EXECUCAO
+
+    Scaffold(
+        bottomBar = { if (!telaImersiva) BarraDeAbas(navController, rotaAtual) },
+    ) { recuo ->
         NavHost(
             navController = navController,
             startDestination = AbaPrincipal.HOJE.rota,
             modifier = Modifier.padding(recuo),
         ) {
-            composable(AbaPrincipal.HOJE.rota) { HojeScreen() }
+            composable(AbaPrincipal.HOJE.rota) {
+                HojeScreen(
+                    aoComecarManha = { navController.navigate(rotaDeExecucao(TipoRotina.MANHA)) },
+                    aoPrepararAmanha = { navController.navigate(rotaDeExecucao(TipoRotina.NOITE)) },
+                )
+            }
             composable(AbaPrincipal.HISTORICO.rota) { HistoricoScreen() }
-            composable(AbaPrincipal.AJUSTES.rota) { AjustesScreen() }
+            composable(AbaPrincipal.AJUSTES.rota) {
+                AjustesScreen(aoAbrirEditor = { navController.navigate(ROTA_EDITOR) })
+            }
+            composable(ROTA_EXECUCAO) {
+                ExecucaoScreen(aoVoltar = { navController.popBackStack() })
+            }
+            composable(ROTA_EDITOR) {
+                EditorRotinasScreen(
+                    aoAbrirRotina = { id -> navController.navigate("editor/$id") },
+                )
+            }
+            composable(
+                route = ROTA_EDITOR_PASSOS,
+                arguments = listOf(navArgument("rotinaId") { type = NavType.LongType }),
+            ) {
+                EditorPassosScreen(aoVoltar = { navController.popBackStack() })
+            }
         }
     }
 }
 
 @Composable
-private fun BarraDeAbas(navController: NavHostController) {
-    val entradaAtual by navController.currentBackStackEntryAsState()
-    val rotaAtual = entradaAtual?.destination?.route
+private fun BarraDeAbas(navController: NavHostController, rotaAtual: String?) {
     NavigationBar {
         AbaPrincipal.entries.forEach { aba ->
             NavigationBarItem(

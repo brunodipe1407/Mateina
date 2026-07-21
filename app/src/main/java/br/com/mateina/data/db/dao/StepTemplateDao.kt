@@ -1,6 +1,7 @@
 package br.com.mateina.data.db.dao
 
 import androidx.room.Dao
+import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
@@ -14,6 +15,12 @@ interface StepTemplateDao {
 
     @Update
     suspend fun atualizar(passo: StepTemplateEntity)
+
+    @Update
+    suspend fun atualizarTodos(passos: List<StepTemplateEntity>)
+
+    @Delete
+    suspend fun remover(passo: StepTemplateEntity)
 
     @Query("SELECT * FROM step_template WHERE routineId = :routineId ORDER BY ordem ASC")
     suspend fun daRotina(routineId: Long): List<StepTemplateEntity>
